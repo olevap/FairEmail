@@ -1,0 +1,45 @@
+name: Compila APK Hub
+
+# Compila l'APK di FairEmail con il tema Hub (stile BlackBerry).
+# Parte da solo a ogni push sul ramo hub-blackberry, oppure a mano
+# dalla scheda Actions -> "Compila APK Hub" -> Run workflow.
+
+on:
+  push:
+    branches: [ hub-blackberry ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Compila (githubDebug)
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --no-configuration-cache assembleGithubDebug
+
+      - name: Rinomina APK
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/github/debug/*.apk "out/FairEmail-Hub-$(date +%Y%m%d)-${GITHUB_SHA::7}.apk"
+          ls -l out
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: FairEmail-Hub-APK
+          path: out/*.apk
+          retention-days: 30
