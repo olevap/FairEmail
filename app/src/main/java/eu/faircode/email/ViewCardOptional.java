@@ -37,6 +37,7 @@ public class ViewCardOptional extends CardView {
     private int margin;
     private int ident;
     private Integer color = null;
+    private boolean hub = false;
 
     public ViewCardOptional(@NonNull Context context) {
         super(context);
@@ -62,12 +63,18 @@ public class ViewCardOptional extends CardView {
         margin = Helper.dp2pixels(context, (padding + (cards ? 1 : 0)) * 3);
 
         setRadius(cards ? margin : 0);
+        hub = HubTheme.styleCard(context, this); // Hub
         setCardElevation(0);
         setCardBackgroundColor(Color.TRANSPARENT);
     }
 
     @Override
     protected void onAttachedToWindow() {
+        if (hub) { // Hub
+            HubTheme.applyCardMargins(getContext(), this, margin);
+            super.onAttachedToWindow();
+            return;
+        }
         if (cards) {
             ViewGroup.MarginLayoutParams lparam = (ViewGroup.MarginLayoutParams) getLayoutParams();
             lparam.setMargins(margin, margin, margin, margin);

@@ -160,6 +160,7 @@ abstract class ActivityBase extends AppCompatActivity implements SharedPreferenc
         }
 
         setSupportActionBar(toolbar);
+        HubTheme.applyToolbar(this, toolbar); // Hub
 
         holder.removeView(placeholder);
         holder.addView(view, placeholder.getLayoutParams());

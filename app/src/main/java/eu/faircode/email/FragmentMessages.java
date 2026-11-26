@@ -1023,6 +1023,7 @@ public class FragmentMessages extends FragmentBase
             vFixedSeparator.setVisibility(View.GONE);
         if (date_bold)
             tvFixedDate.setTypeface(Typeface.DEFAULT_BOLD);
+        HubTheme.styleDateHeader(getContext(), tvFixedDate); // Hub
 
         DividerItemDecoration spacingDecorator = new DividerItemDecoration(getContext(), llm.getOrientation()) {
             @Override
@@ -1160,6 +1161,7 @@ public class FragmentMessages extends FragmentBase
                     tvDate.setTextSize(TypedValue.COMPLEX_UNIT_PX, Helper.getTextSize(parent.getContext(), zoom));
                     if (date_bold)
                         tvDate.setTypeface(Typeface.DEFAULT_BOLD);
+                    HubTheme.styleDateHeader(parent.getContext(), tvDate); // Hub
 
                     if (cards || !dividers) {
                         View vSeparator = header.findViewById(R.id.vSeparator);

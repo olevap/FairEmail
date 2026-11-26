@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barra superiore con fasce diagonali in stile BlackBerry Hub -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="56dp"
+    android:viewportWidth="360"
+    android:viewportHeight="56">
+    <path android:fillColor="#0A63CE" android:pathData="M0,0h360v56h-360z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.07" android:pathData="M30,56L86,0H150L94,56Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.11" android:pathData="M120,0H170L226,56H176Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.07" android:pathData="M232,56L288,0H330L274,56Z" />
+</vector>

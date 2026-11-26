@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AppThemeHubLight" parent="AppThemeBaseLight">
+        <item name="colorPrimary">@color/hubBlue</item>
+        <item name="colorPrimaryDark">@color/hubBlueDark</item>
+        <item name="colorAccent">@color/hubBlue</item>
+
+        <item name="colorUnreadHighlight">@color/hubBlueText</item>
+        <item name="colorSeparator">@color/hubLightSeparator</item>
+        <item name="colorActionBackground">@color/hubLightAction</item>
+
+        <item name="colorFabBackground">@color/hubBlue</item>
+
+        <item name="colorInfoForeground">@color/white</item>
+        <item name="colorInfoBackground">@color/hubBlue</item>
+
+        <item name="android:textColorLink">@color/hubBlueText</item>
+        <item name="android:textColorLinkInverse">@color/hubBlueText</item>
+
+        <item name="colorCardBackground">@color/hubLightCard</item>
+        <item name="colorDrawerBackground">@color/hubLightDrawer</item>
+        <item name="android:windowBackground">@color/hubLightWindow</item>
+
+        <item name="hubToolbarBackground">@drawable/hub_toolbar_light</item>
+        <item name="hubDateHeaderColor">@color/hubBlueText</item>
+        <item name="hubListBackground">@color/hubLightWindow</item>
+    </style>
+
+    <style name="AppThemeHubDark" parent="AppThemeBaseDark">
+        <item name="themeName">black</item>
+        <item name="colorPrimary">@color/hubDarkBar</item>
+        <item name="colorPrimaryDark">@color/hubDarkBarDark</item>
+        <item name="colorAccent">@color/hubCyan</item>
+
+        <item name="colorUnreadHighlight">@color/hubCyanLight</item>
+        <item name="colorSeparator">@color/hubDarkSeparator</item>
+        <item name="colorActionBackground">@color/hubDarkAction</item>
+
+        <item name="colorFabBackground">@color/hubCyan</item>
+
+        <item name="colorInfoForeground">@color/white</item>
+        <item name="colorInfoBackground">@color/hubDarkBar</item>
+
+        <item name="android:textColorLink">@color/hubCyanLight</item>
+        <item name="android:textColorLinkInverse">@color/hubCyanLight</item>
+
+        <item name="colorCardBackground">@color/hubDarkCard</item>
+        <item name="colorDrawerBackground">@color/hubDarkBarDark</item>
+        <item name="android:windowBackground">@color/hubDarkWindow</item>
+
+        <item name="hubToolbarBackground">@drawable/hub_toolbar_dark</item>
+        <item name="hubDateHeaderColor">@color/hubCyan</item>
+        <item name="hubListBackground">@color/hubDarkWindow</item>
+    </style>
+</resources>

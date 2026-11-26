@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema "Hub" ispirato a BlackBerry Hub -->
+<resources>
+    <!-- Chiaro -->
+    <color name="hubBlue">#0A63CE</color>
+    <color name="hubBlueDark">#0752AE</color>
+    <color name="hubBlueText">#0A5BC0</color>
+    <color name="hubLightWindow">#ECEFF3</color>
+    <color name="hubLightCard">#FFFFFF</color>
+    <color name="hubLightSeparator">#DCE1E7</color>
+    <color name="hubLightDrawer">#F6F8FA</color>
+    <color name="hubLightAction">#E3E8EE</color>
+
+    <!-- Scuro (BlackBerry 10 dark) -->
+    <color name="hubDarkBar">#1E2126</color>
+    <color name="hubDarkBarDark">#14161A</color>
+    <color name="hubCyan">#00A3E0</color>
+    <color name="hubCyanLight">#4CC3F0</color>
+    <color name="hubDarkWindow">#0D0E10</color>
+    <color name="hubDarkCard">#1A1C20</color>
+    <color name="hubDarkSeparator">#2A2E35</color>
+    <color name="hubDarkAction">#262A30</color>
+</resources>

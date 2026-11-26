@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Definiti solo dai temi Hub: negli altri temi restano vuoti e il codice non fa nulla -->
+    <attr name="hubToolbarBackground" format="reference" />
+    <attr name="hubDateHeaderColor" format="reference" />
+    <attr name="hubListBackground" format="reference" />
+</resources>

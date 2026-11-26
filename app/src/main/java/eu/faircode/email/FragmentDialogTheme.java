@@ -69,18 +69,19 @@ public class FragmentDialogTheme extends FragmentDialogBase {
         int checkedId = rgTheme.getCheckedRadioButtonId();
         boolean grey = (checkedId == R.id.rbThemeGrey);
         boolean solarized = (checkedId == R.id.rbThemeSolarized);
+        boolean hub = (checkedId == R.id.rbThemeHub);
         boolean blank = (checkedId == R.id.rbThemeBlank);
         boolean bw = (checkedId == R.id.rbThemeBlackOrWhite);
         boolean bandw = (checkedId == R.id.rbThemeBlackAndWhite);
         boolean mono = (checkedId == R.id.rbThemeYouMono);
         boolean you = (checkedId == R.id.rbThemeYou || mono);
-        boolean colored = (grey || bw || solarized || you ||
+        boolean colored = (grey || bw || solarized || hub || you ||
                 checkedId == R.id.rbThemeBlueOrange ||
                 checkedId == R.id.rbThemeRedGreen ||
                 checkedId == R.id.rbThemeYellowPurple);
         int optionId = rgThemeOptions.getCheckedRadioButtonId();
 
-        swReverse.setEnabled(colored && !grey && !solarized && !bw && !mono);
+        swReverse.setEnabled(colored && !grey && !solarized && !hub && !bw && !mono);
 
         rgThemeOptions.setEnabled(colored);
         for (int i = 0; i < rgThemeOptions.getChildCount(); i++)
@@ -88,8 +89,8 @@ public class FragmentDialogTheme extends FragmentDialogBase {
 
         tvSystem.setEnabled(colored && optionId == R.id.rbThemeSystem);
 
-        swBlack.setEnabled(colored && !grey && !bw && !solarized && optionId != R.id.rbThemeLight);
-        swBeige.setEnabled(cards && !bandw && !solarized && optionId != R.id.rbThemeDark);
+        swBlack.setEnabled(colored && !grey && !bw && !solarized && !hub && optionId != R.id.rbThemeLight);
+        swBeige.setEnabled(cards && !bandw && !solarized && !hub && optionId != R.id.rbThemeDark);
 
         swHtmlLight.setEnabled(colored ? optionId != R.id.rbThemeLight : !blank);
         swComposerLight.setEnabled(colored ? optionId != R.id.rbThemeLight : !blank);
@@ -248,6 +249,12 @@ public class FragmentDialogTheme extends FragmentDialogBase {
                 rgTheme.check(R.id.rbThemeSolarized);
                 break;
 
+            case HubTheme.HUB_LIGHT:
+            case HubTheme.HUB_DARK:
+            case HubTheme.HUB_SYSTEM:
+                rgTheme.check(R.id.rbThemeHub);
+                break;
+
             case "blank":
                 rgTheme.check(R.id.rbThemeBlank);
                 break;
@@ -367,6 +374,12 @@ public class FragmentDialogTheme extends FragmentDialogBase {
                             else
                                 editor.putString("theme",
                                         "solarized" + (dark ? "_dark" : "_light")).apply();
+                        } else if (checkedRadioButtonId == R.id.rbThemeHub) {
+                            if (system)
+                                editor.putString("theme", HubTheme.HUB_SYSTEM).apply();
+                            else
+                                editor.putString("theme",
+                                        dark ? HubTheme.HUB_DARK : HubTheme.HUB_LIGHT).apply();
                         } else if (checkedRadioButtonId == R.id.rbThemeBlank)
                             editor.putString("theme", "blank").apply();
                         else if (checkedRadioButtonId == R.id.rbThemeBlackOrWhite) {
@@ -522,6 +535,15 @@ public class FragmentDialogTheme extends FragmentDialogBase {
                 else
                     return R.style.AppThemeSolarizedDark;
 
+                // Hub
+            case HubTheme.HUB_LIGHT:
+                return R.style.AppThemeHubLight;
+            case HubTheme.HUB_DARK:
+                if (light)
+                    return R.style.AppThemeHubLight;
+                else
+                    return R.style.AppThemeHubDark;
+
                 // Black
             case "blank":
                 return R.style.AppThemeBlank;
@@ -588,6 +610,9 @@ public class FragmentDialogTheme extends FragmentDialogBase {
             case "solarized_system":
                 return (night
                         ? R.style.AppThemeSolarizedDark : R.style.AppThemeSolarizedLight);
+            case HubTheme.HUB_SYSTEM:
+                return (night
+                        ? R.style.AppThemeHubDark : R.style.AppThemeHubLight);
             case "bw_system":
                 return (night
                         ? R.style.AppThemeBlack : R.style.AppThemeWhite);
@@ -679,6 +704,9 @@ public class FragmentDialogTheme extends FragmentDialogBase {
         boolean you = theme.startsWith("you_");
 
         Integer color = null;
+        if (HubTheme.isHubTheme(theme) && !compose) // Hub
+            color = HubTheme.getListBackground(context);
+        if (color == null)
         if (cards) {
             if (you && !black && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 if (!dark && beige)
